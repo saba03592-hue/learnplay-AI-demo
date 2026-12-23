@@ -29,7 +29,7 @@ export async function apiRequest(endpoint, { method = 'GET', body, auth = true }
     });
   } catch {
     throw new Error(
-      'Unable to reach the LearnPlay AI server. Please make sure the FastAPI backend is running on port 8000.'
+      'Unable to reach the LearnPlay AI server. Please check your connection and try again.'
     );
   }
 

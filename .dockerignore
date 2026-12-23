@@ -1,0 +1,44 @@
+# Version control
+.git
+.gitignore
+
+# Secrets & local environment files (NEVER copy into Docker image)
+.env
+.env.*
+backend/.env
+backend/.env.*
+frontend/.env
+frontend/.env.*
+!backend/.env.example
+
+# Python caches & virtual environments
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+.pytest_cache/
+backend/tests/
+
+# Local SQLite database & runtime data
+backend/data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Frontend dependencies & local build output (rebuilt inside Docker)
+frontend/node_modules/
+node_modules/
+frontend/dist/
+
+# Logs, editor & OS metadata
+*.log
+npm-debug.log*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+README.md
+DEPLOYMENT.md

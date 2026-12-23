@@ -1,0 +1,46 @@
+# Render Blueprint for LearnPlay AI (Free Tier)
+# Docs: https://render.com/docs/blueprint-spec
+#
+# IMPORTANT NOTE ON FREE PERSISTENT STORAGE:
+# Render's free PostgreSQL database expires 30 days after creation unless upgraded.
+# For permanently free persistent storage (registration, login, progress),
+# you can remove the `databases:` block below and point `DATABASE_URL` to a free
+# external PostgreSQL database (e.g., Neon or Supabase) in the Render Dashboard.
+# See DEPLOYMENT.md for exact steps.
+
+services:
+  - type: web
+    name: learnplay-ai
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "10080"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: learnplay-db
+          property: connectionString
+      - key: AI_PROVIDER
+        value: auto
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+
+databases:
+  - name: learnplay-db
+    databaseName: learnplay
+    user: learnplay_user
+    plan: free
